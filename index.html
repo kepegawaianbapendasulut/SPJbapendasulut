@@ -75,7 +75,7 @@ td{padding:.5rem;border-bottom:1px solid var(--vc-border);vertical-align:middle;
 *::-webkit-scrollbar{width:10px;height:10px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--svt-serenity),var(--svt-rose));border-radius:10px;border:2px solid transparent;background-clip:padding-box}
 @media(max-width:575px){.stats{grid-template-columns:1fr}.navbar-brand div.d-none-xs{display:none}#fabWadah{right:16px;bottom:16px}.link-kep{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+.modal input:not([type=checkbox]):not([type=range]),.modal select{width:100%;padding:.5rem .75rem;border:1px solid #D9D4C7;border-radius:10px;background:#fff;color:var(--vc-text)}body.dark-mode .modal input:not([type=checkbox]),body.dark-mode .modal select{background:#232220;border-color:var(--vc-border)}.modal .num{width:70px!important;padding:5px!important;text-align:right}.modal .pnum{width:110px!important}.badge{border-radius:999px}</style>
 </head>
 <body>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('tampilanSpj')||'{}');if(s.dark)document.body.classList.add('dark-mode');if(s.zoom)document.body.style.zoom=s.zoom}catch(e){}})();</script>
@@ -172,9 +172,8 @@ td{padding:.5rem;border-bottom:1px solid var(--vc-border);vertical-align:middle;
 <div id="kas"></div>
 <p class="muted sm" id="kassum"></p>
 </div></div></div>
-<div id="sec-transaksi" class="sec d-none"><h3 class="fw-bold mb-3" style="color:var(--blue-900)">Transaksi dan Dokumen</h3><div class="card"><div class="card-body text-center py-5"><i class="bi bi-printer" style="font-size:3rem;color:var(--svt-serenity-dark)"></i><h5 class="fw-bold mt-3">Segera hadir</h5><p class="muted mb-0">Daftar Permintaan, Surat Permintaan, Kwitansi, GU, BA Penerima Barang, Gudang, dan Rekap akan dibuat otomatis dari satu transaksi.</p></div></div></div>
-<div id="sec-ekspor" class="sec d-none"><h3 class="fw-bold mb-3" style="color:var(--blue-900)">Ekspor Excel</h3><div class="card"><div class="card-body"><h2>Unduh berkas</h2><p class="muted sm">Hasil mengikuti format Kertas Kerja dan Anggaran Kas kantor. Lengkapi kop dokumen di menu Pengaturan Dokumen.</p><div class="actions"><button class="btn btn-primary" id="xKK"><i class="bi bi-download me-1"></i>Unduh Kertas Kerja (.xlsx)</button><button class="btn btn-primary" id="xRAK"><i class="bi bi-download me-1"></i>Unduh Anggaran Kas (.xlsx)</button></div></div></div></div>
-<div id="sec-setting" class="sec d-none"><h3 class="fw-bold mb-3" style="color:var(--blue-900)">Pengaturan Dokumen</h3><div class="card"><div class="card-body"><h2>Kop dokumen</h2><div class="mi"><input type="text" id="mInst" placeholder="Nama instansi" aria-label="Nama instansi"><input type="text" id="mSub" placeholder="Nama Subbag/Subbid/Bidang" aria-label="Nama subbag"><input type="text" id="mTahun" placeholder="Tahun anggaran" aria-label="Tahun anggaran"><input type="text" id="mProg" placeholder="Nama program" aria-label="Nama program"><input type="text" id="mKeg" placeholder="Nama kegiatan" aria-label="Nama kegiatan"></div><label class="sm"><input type="checkbox" id="mPer"> Anggaran Perubahan</label></div></div></div>
+<div id="sec-transaksi" class="sec d-none"><div class="d-flex justify-content-between align-items-center mb-3"><h3 class="fw-bold mb-0" style="color:var(--blue-900)">Transaksi Barang</h3><button class="btn btn-primary" onclick="bukaTrx()"><i class="bi bi-plus-lg me-1"></i>Transaksi baru</button></div><div class="card"><div class="card-body"><div class="scroll"><table><thead><tr><th>No</th><th>Tanggal</th><th>Belanja</th><th>Penyedia</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="trxList"></tbody></table></div><p class="sm muted mt-3 mb-0">Draft memakai angka usulan. Setelah SP dan BAST terbit dari sistem Kementerian, ubah jumlah dan harga sesuai angka final lalu tandai Final.</p></div></div></div><div id="sec-ekspor" class="sec d-none"><h3 class="fw-bold mb-3" style="color:var(--blue-900)">Ekspor Excel</h3><div class="card"><div class="card-body"><h2>Unduh berkas</h2><p class="muted sm">Hasil mengikuti format Kertas Kerja dan Anggaran Kas kantor. Lengkapi kop dokumen di menu Pengaturan Dokumen.</p><div class="actions"><button class="btn btn-primary" id="xKK"><i class="bi bi-download me-1"></i>Unduh Kertas Kerja (.xlsx)</button><button class="btn btn-primary" id="xRAK"><i class="bi bi-download me-1"></i>Unduh Anggaran Kas (.xlsx)</button></div></div></div></div>
+<div id="sec-setting" class="sec d-none"><h3 class="fw-bold mb-3" style="color:var(--blue-900)">Pengaturan Dokumen</h3><div class="card"><div class="card-body"><h2>Kop dokumen</h2><div class="mi"><input type="text" id="mInst" placeholder="Nama instansi" aria-label="Nama instansi"><input type="text" id="mSub" placeholder="Nama Subbag/Subbid/Bidang" aria-label="Nama subbag"><input type="text" id="mTahun" placeholder="Tahun anggaran" aria-label="Tahun anggaran"><input type="text" id="mProg" placeholder="Nama program" aria-label="Nama program"><input type="text" id="mKeg" placeholder="Nama kegiatan" aria-label="Nama kegiatan"></div><label class="sm"><input type="checkbox" id="mPer"> Anggaran Perubahan</label></div></div><div class="card mb-3"><div class="card-body"><h2>Pejabat</h2><div class="mi"><select id="pjPeran" aria-label="Peran"><option>PPTK</option><option>Bendahara Pengeluaran</option><option>PPKom</option><option>Kepala SKPD</option><option>Pengurus Barang</option><option>Petugas Pengadaan</option><option>Kepala Subbag</option></select><input type="text" id="pjNama" placeholder="Nama lengkap dan gelar"><input type="text" id="pjNip" placeholder="NIP"><input type="text" id="pjJab" placeholder="Jabatan"><input type="text" id="pjPang" placeholder="Pangkat, golongan"></div><button class="btn btn-primary mb-3" id="pjTambah"><i class="bi bi-plus-lg me-1"></i>Tambah pejabat</button><div class="scroll"><table><thead><tr><th>Peran</th><th>Nama</th><th>Jabatan</th><th>Pangkat</th><th></th></tr></thead><tbody id="pjList"></tbody></table></div></div></div><div class="card mb-3"><div class="card-body"><h2>Penyedia</h2><div class="mi"><input type="text" id="pvNama" placeholder="Nama penyedia"><input type="text" id="pvAlamat" placeholder="Alamat"><input type="text" id="pvNpwp" placeholder="NPWP"><input type="text" id="pvBank" placeholder="Bank"><input type="text" id="pvRek" placeholder="Nomor rekening"></div><button class="btn btn-primary mb-3" id="pvTambah"><i class="bi bi-plus-lg me-1"></i>Tambah penyedia</button><div class="scroll"><table><thead><tr><th>Nama</th><th>Alamat</th><th>NPWP</th><th>Bank dan rekening</th><th></th></tr></thead><tbody id="pvList"></tbody></table></div></div></div><div class="card mb-3"><div class="card-body"><h2>Pajak dan kota</h2><div class="mi"><div><label class="sm">Tarif PPN (%)</label><input type="text" id="pjPpn" inputmode="decimal"></div><div><label class="sm">Kota (untuk tanggal dokumen)</label><input type="text" id="pjKota" placeholder="Manado"></div></div><div class="sm muted">PPN dihitung per satuan lalu dibulatkan ke rupiah, sehingga semua angka dokumen bulat.</div></div></div></div>
 </main>
 
 <a class="link-kep" id="linkKep2" href="#" onclick="document.getElementById('linkKep').click();return false"><i class="bi bi-arrow-left-circle me-1"></i>Web Kepegawaian</a>
@@ -186,6 +185,11 @@ td{padding:.5rem;border-bottom:1px solid var(--vc-border);vertical-align:middle;
 <hr class="opacity-25"><div class="d-flex justify-content-between align-items-center mb-1"><h6 class="fw-bold mb-0">Ukuran Teks</h6><span class="badge bg-secondary" id="zoomBadge">100%</span></div><span class="muted small d-block mb-3">Geser untuk menyesuaikan ukuran layar</span><input type="range" class="form-range" min="0.6" max="1.5" step="0.05" value="1" id="zoomSlider" oninput="ubahZoom(this.value)"></div>
 <div class="modal-footer border-top-0 pt-0"><button type="button" class="btn btn-primary rounded-pill w-100 fw-bold" data-bs-dismiss="modal">Selesai</button></div></div></div></div>
 
+<div class="modal fade" id="modalTrx" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content border-0 shadow-lg"><div class="modal-header"><h5 class="modal-title fw-bold" id="trxJudul">Transaksi</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">
+<div class="mi"><div><label class="sm">Tanggal</label><input type="date" id="tTgl"></div><div><label class="sm">Belanja</label><select id="tBel"></select></div><div><label class="sm">Penyedia</label><select id="tPv"></select></div><div><label class="sm">PPTK</label><select id="tPptk"></select></div><div><label class="sm">Bendahara Pengeluaran</label><select id="tBend"></select></div><div><label class="sm">Status</label><select id="tStatus"><option value="draft">Draft (angka usulan)</option><option value="final">Final (angka SP/BAST)</option></select></div></div>
+<label class="sm">Uraian pembayaran (kosong = otomatis)</label><input type="text" id="tUraian" class="mb-3">
+<div class="scroll"><table><thead><tr><th>Barang</th><th>Jumlah</th><th>Harga produk</th><th>PPN/satuan</th><th>Harga satuan</th><th>Jumlah (Rp)</th><th></th></tr></thead><tbody id="trxRows"></tbody><tfoot><tr><td colspan="5" class="text-end fw-bold">Total</td><td class="fw-bold" id="trxTot">0</td><td></td></tr></tfoot></table></div></div>
+<div class="modal-footer"><button type="button" class="btn btn-outline-secondary me-auto" id="trxCetak"><i class="bi bi-printer me-1"></i>Simpan dan cetak kwitansi</button><button type="button" class="btn btn-primary" id="trxSimpan"><i class="bi bi-save me-1"></i>Simpan</button></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -196,9 +200,9 @@ const n=v=>Math.round(v).toLocaleString("id-ID");
 const rp=v=>"Rp "+n(v);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const gcd=(a,b)=>b?gcd(b,a%b):a;
-let ssh=[],items=[],target=0,found=[],resetArm=false,rules=[],prefs={},groups=[],ctxName="",kas={},meta={inst:"",sub:"",tahun:"",prog:"",keg:"",per:false},sb=null,user=null,saveTm=null;
-try{const d=JSON.parse(localStorage.getItem("kk")||"null");if(d){items=d.items||[];target=d.target||0;rules=d.rules||[];prefs=d.prefs||{};groups=d.groups||[];kas=d.kas||{};meta=Object.assign(meta,d.meta||{})}}catch(e){}
-function save(){try{localStorage.setItem("kk",JSON.stringify({items,target,rules,prefs,groups,kas,meta}))}catch(e){}clearTimeout(saveTm);saveTm=setTimeout(pushRemote,800)}
+let ssh=[],items=[],target=0,found=[],resetArm=false,rules=[],prefs={},groups=[],ctxName="",kas={},meta={inst:"",sub:"",tahun:"",prog:"",keg:"",per:false},sb=null,user=null,saveTm=null,pj={pejabat:[],penyedia:[],ppn:11,kota:""},trx=[];
+try{const d=JSON.parse(localStorage.getItem("kk")||"null");if(d){items=d.items||[];target=d.target||0;rules=d.rules||[];prefs=d.prefs||{};groups=d.groups||[];kas=d.kas||{};meta=Object.assign(meta,d.meta||{});pj=Object.assign(pj,d.pj||{});trx=d.trx||[]}}catch(e){}
+function save(){try{localStorage.setItem("kk",JSON.stringify({items,target,rules,prefs,groups,kas,meta,pj,trx}))}catch(e){}clearTimeout(saveTm);saveTm=setTimeout(pushRemote,800)}
 function msg(t,w){const m=$("#msg");m.textContent=(w&&ctxName?"["+ctxName+"] ":"")+t;m.className="sm "+(w?"warn":"muted")}
 
 $("#file").addEventListener("change",async e=>{
@@ -235,7 +239,7 @@ function draw(){
   $("#rows").innerHTML=items.length?order().map(i=>{const x=items[i];return hdr(x)+`<tr><td><b>${esc(x.s)}</b><br><span class="muted sm">${esc(x.u)}</span>${gsel(x,i)}</td><td>${esc(x.sat)}</td><td class="r">${n(x.h)}</td>`+
   ["q","min","max"].map(f=>`<td><input class="num" inputmode="numeric" data-i="${i}" data-f="${f}" value="${x[f]}" aria-label="${f}"></td>`).join("")+
   `<td><input type="checkbox" data-i="${i}" data-f="lock" ${x.lock?"checked":""} aria-label="Kunci jumlah"></td><td class="r" id="t${i}">${n(x.q*x.h)}</td><td><button class="x" data-del="${i}" aria-label="Hapus barang">×</button></td></tr>`}).join(""):'<tr><td colspan="9" class="muted">Belum ada barang. Muat standar harga, cari barang, lalu klik Tambah.</td></tr>';
-  renderGroups();renderRules();renderKas();upd();find();
+  renderGroups();renderRules();renderKas();renderPj();renderTrx();upd();find();
 }
 function upd(){
   let tot=0;items.forEach((x,i)=>{const v=x.q*x.h;tot+=v;const c=$("#t"+i);if(c)c.textContent=n(v)});
@@ -426,11 +430,11 @@ $("#mPer").addEventListener("change",e=>{meta.per=e.target.checked;save()});
 function setSync(t,w){const e=$("#sync");e.textContent=t;e.className=w?"warn":""}
 async function pushRemote(){
   if(!sb||!user)return;
-  const {error}=await sb.from("spj_state").upsert({user_id:user.id,data:{items,target,rules,prefs,groups,kas,meta},updated_at:new Date().toISOString()});
+  const {error}=await sb.from("spj_state").upsert({user_id:user.id,data:{items,target,rules,prefs,groups,kas,meta,pj,trx},updated_at:new Date().toISOString()});
   setSync(error?"Gagal menyimpan ke server":"Tersimpan di server",!!error);
 }
 function applyState(d){
-  items=d.items||[];target=d.target||0;rules=d.rules||[];prefs=d.prefs||{};groups=d.groups||[];kas=d.kas||{};meta=Object.assign(meta,d.meta||{});
+  items=d.items||[];target=d.target||0;rules=d.rules||[];prefs=d.prefs||{};groups=d.groups||[];kas=d.kas||{};meta=Object.assign(meta,d.meta||{});pj=Object.assign(pj,d.pj||{});trx=d.trx||[];
   items.forEach(x=>{if(!groups.some(g=>g.id===x.g))x.g=""});
   $("#target").value=target?n(target):"";fillMeta();draw();
 }
@@ -573,7 +577,7 @@ function updDash(){
 }
 const FABMENU={dash:[["file-earmark-excel","Unduh Kertas Kerja",()=>exportKK()],["file-earmark-excel","Unduh Anggaran Kas",()=>exportRAK()]],
  kk:[["magic","Isi otomatis",()=>$("#auto").click()],["clipboard-data","Salin ke Excel",()=>$("#copy").click()],["trash","Kosongkan rincian",()=>$("#reset").click(),1]],
- kas:[["file-earmark-excel","Unduh Anggaran Kas",()=>exportRAK()]],ekspor:[],transaksi:[],setting:[]};
+ kas:[["file-earmark-excel","Unduh Anggaran Kas",()=>exportRAK()]],ekspor:[],transaksi:[["plus-lg","Transaksi baru",()=>bukaTrx()]],setting:[]};
 function fabBangun(){
   const m=$("#fabMenu"),L=FABMENU[window.secAktif]||[];if(!m)return;m.innerHTML="";
   L.forEach(i=>{const b=document.createElement("button");b.type="button";b.className="fab-item"+(i[3]?" bahaya":"");b.innerHTML='<i class="bi bi-'+i[0]+'"></i><span>'+i[1]+'</span>';b.onclick=()=>{$("#fabWadah").classList.remove("terbuka");i[2]()};m.appendChild(b)});
@@ -587,6 +591,94 @@ function bootUI(){
   $("#fabUtama").addEventListener("click",e=>{e.stopPropagation();const w=$("#fabWadah");if(!w.classList.contains("terbuka"))fabBangun();w.classList.toggle("terbuka")});
   document.addEventListener("click",e=>{const w=$("#fabWadah");if(!w.contains(e.target))w.classList.remove("terbuka")});
   let s="dash";try{s=localStorage.getItem("spjMenu")||"dash"}catch(e){}if(!SEC.includes(s))s="dash";showSection(s);
+}
+
+/* ===== Master data, transaksi, kwitansi ===== */
+const NAMA_BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const tglID=s=>{const m=String(s||"").match(/^(\d{4})-(\d\d)-(\d\d)/);return m?(+m[3])+" "+NAMA_BLN[+m[2]-1]+" "+m[1]:"-"};
+const ppnU=p=>Math.round(p*(pj.ppn||0)/100),hs=p=>p+ppnU(p),jmlR=r=>r.q*hs(r.p),totT=t=>t.rows.reduce((a,r)=>a+jmlR(r),0);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const opsi=(a,f)=>a.map(x=>'<option value="'+esc(x.id)+'">'+esc(f(x))+'</option>').join("");
+function terbilang(x){const s=["","satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","sebelas"];
+ const f=n=>{n=Math.floor(n);if(n<12)return s[n];if(n<20)return f(n-10)+" belas";if(n<100)return f(n/10)+" puluh"+(n%10?" "+f(n%10):"");if(n<200)return "seratus"+(n%100?" "+f(n%100):"");if(n<1e3)return f(n/100)+" ratus"+(n%100?" "+f(n%100):"");if(n<2e3)return "seribu"+(n%1e3?" "+f(n%1e3):"");if(n<1e6)return f(n/1e3)+" ribu"+(n%1e3?" "+f(n%1e3):"");if(n<1e9)return f(n/1e6)+" juta"+(n%1e6?" "+f(n%1e6):"");if(n<1e12)return f(n/1e9)+" miliar"+(n%1e9?" "+f(n%1e9):"");return f(n/1e12)+" triliun"+(n%1e12?" "+f(n%1e12):"")};
+ return x===0?"nol":f(x)}
+const delBtn=(a,i)=>'<button class="x" '+a+'="'+i+'" title="Hapus"><i class="bi bi-trash"></i></button>';
+function renderPj(){
+  if(!$("#pjList"))return;
+  $("#pjList").innerHTML=pj.pejabat.map((p,i)=>'<tr><td class="text-start">'+esc(p.peran)+'</td><td class="text-start">'+esc(p.nama)+'<div class="muted sm">NIP '+esc(p.nip||"-")+'</div></td><td class="text-start">'+esc(p.jabatan||"-")+'</td><td>'+esc(p.pangkat||"-")+'</td><td>'+delBtn("data-dpj",i)+'</td></tr>').join("")||'<tr><td colspan="5" class="muted">Belum ada pejabat.</td></tr>';
+  $("#pvList").innerHTML=pj.penyedia.map((p,i)=>'<tr><td class="text-start">'+esc(p.nama)+'</td><td class="text-start">'+esc(p.alamat||"-")+'</td><td>'+esc(p.npwp||"-")+'</td><td>'+esc((p.bank||"-")+" "+(p.rek||""))+'</td><td>'+delBtn("data-dpv",i)+'</td></tr>').join("")||'<tr><td colspan="5" class="muted">Belum ada penyedia.</td></tr>';
+  $("#pjPpn").value=pj.ppn;$("#pjKota").value=pj.kota||"";
+}
+const val=i=>$(i).value.trim();
+$("#pjTambah").addEventListener("click",()=>{if(!val("#pjNama")){alert("Isi nama pejabat.");return}pj.pejabat.push({id:uid("p"),peran:val("#pjPeran"),nama:val("#pjNama"),nip:val("#pjNip"),jabatan:val("#pjJab"),pangkat:val("#pjPang")});["#pjNama","#pjNip","#pjJab","#pjPang"].forEach(i=>$(i).value="");renderPj();save()});
+$("#pvTambah").addEventListener("click",()=>{if(!val("#pvNama")){alert("Isi nama penyedia.");return}pj.penyedia.push({id:uid("v"),nama:val("#pvNama"),alamat:val("#pvAlamat"),npwp:val("#pvNpwp"),bank:val("#pvBank"),rek:val("#pvRek")});["#pvNama","#pvAlamat","#pvNpwp","#pvBank","#pvRek"].forEach(i=>$(i).value="");renderPj();save()});
+$("#pjList").addEventListener("click",async e=>{const b=e.target.closest("[data-dpj]");if(!b||!await konfirmasi("Hapus pejabat ini?"))return;pj.pejabat.splice(+b.dataset.dpj,1);renderPj();save()});
+$("#pvList").addEventListener("click",async e=>{const b=e.target.closest("[data-dpv]");if(!b||!await konfirmasi("Hapus penyedia ini?"))return;pj.penyedia.splice(+b.dataset.dpv,1);renderPj();save()});
+$("#pjPpn").addEventListener("input",e=>{pj.ppn=Math.max(0,parseFloat(String(e.target.value).replace(",","."))||0);save()});
+$("#pjKota").addEventListener("input",e=>{pj.kota=e.target.value;save()});
+
+let trxEdit=null,rowsTmp=[];
+const namaPv=t=>(pj.penyedia.find(x=>x.id===t.pv)||{}).nama||"-";
+function renderTrx(){
+  if(!$("#trxList"))return;
+  $("#trxList").innerHTML=trx.slice().sort((a,b)=>String(b.tgl).localeCompare(String(a.tgl))).map((t,i)=>'<tr><td>'+(i+1)+'</td><td>'+tglID(t.tgl)+'</td><td class="text-start">'+esc(t.bel)+'<div class="muted sm">'+esc(t.keg||"")+'</div></td><td class="text-start">'+esc(namaPv(t))+'</td><td>'+rp(totT(t))+'</td><td><span class="badge '+(t.status==="final"?"bg-success":"bg-secondary")+'">'+(t.status==="final"?"Final":"Draft")+'</span></td><td style="white-space:nowrap"><button class="x" data-buka="'+t.id+'" title="Buka"><i class="bi bi-pencil-square"></i></button> '+delBtn("data-dtrx",t.id)+'</td></tr>').join("")||'<tr><td colspan="7" class="muted">Belum ada transaksi. Klik Transaksi baru.</td></tr>';
+}
+$("#trxList").addEventListener("click",async e=>{
+  const o=e.target.closest("[data-buka]");if(o){bukaTrx(o.dataset.buka);return}
+  const d=e.target.closest("[data-dtrx]");if(d&&await konfirmasi("Hapus transaksi ini?")){trx=trx.filter(t=>t.id!==d.dataset.dtrx);renderTrx();save()}
+});
+function rowsDariBelanja(k){return items.filter(x=>(x.g+"|"+x.u)===k).map(x=>({s:x.s,sat:x.sat,k:x.k,q:0,p:Math.round(x.h/(1+(pj.ppn||0)/100))}))}
+function gambarTrxRows(){
+  $("#trxRows").innerHTML=rowsTmp.map((r,i)=>'<tr><td class="text-start"><b>'+esc(r.s)+'</b><div class="muted sm">'+esc(r.sat)+'</div></td><td><input class="num" inputmode="numeric" data-i="'+i+'" data-f="q" value="'+(r.q||"")+'"></td><td><input class="num pnum" inputmode="numeric" data-i="'+i+'" data-f="p" value="'+r.p+'"></td><td id="rp'+i+'"></td><td id="rh'+i+'"></td><td id="rj'+i+'"></td><td>'+delBtn("data-drow",i)+'</td></tr>').join("")||'<tr><td colspan="7" class="muted">Belanja ini belum punya barang di Penyusun Kertas Kerja.</td></tr>';
+  hitungTrx();
+}
+function hitungTrx(){let tot=0;rowsTmp.forEach((r,i)=>{const j=jmlR(r);tot+=j;$("#rp"+i).textContent=n(ppnU(r.p));$("#rh"+i).textContent=n(hs(r.p));$("#rj"+i).textContent=n(j)});$("#trxTot").textContent=rp(tot)}
+$("#trxRows").addEventListener("input",e=>{const t=e.target,i=t.dataset.i;if(i===undefined)return;rowsTmp[i][t.dataset.f]=Math.max(0,Math.floor(Number(String(t.value).replace(/\D/g,""))||0));hitungTrx()});
+$("#trxRows").addEventListener("click",e=>{const b=e.target.closest("[data-drow]");if(!b)return;rowsTmp.splice(+b.dataset.drow,1);gambarTrxRows()});
+$("#tBel").addEventListener("change",()=>{if(!trxEdit){rowsTmp=rowsDariBelanja($("#tBel").value);gambarTrxRows()}});
+function bukaTrx(id){
+  trxEdit=id?trx.find(t=>t.id===id):null;
+  if(!trxEdit){
+    if(!items.length){alert("Isi rincian di Penyusun Kertas Kerja terlebih dahulu.");return}
+    if(!pj.penyedia.length){alert("Tambahkan penyedia di Pengaturan Dokumen terlebih dahulu.");return}
+  }
+  const L=kasKeys();
+  $("#tBel").innerHTML=L.map(b=>{const g=groups.find(x=>x.id===b.g);return '<option value="'+esc(b.k)+'">'+esc(b.u+(g?" ("+g.n+")":""))+'</option>'}).join("");
+  $("#tPv").innerHTML=opsi(pj.penyedia,x=>x.nama);
+  const pjOp='<option value="">-</option>'+opsi(pj.pejabat,x=>x.nama+" ("+x.peran+")");
+  $("#tPptk").innerHTML=pjOp;$("#tBend").innerHTML=pjOp;
+  const pilih=(peran)=>{const x=pj.pejabat.find(p=>p.peran===peran);return x?x.id:""};
+  if(trxEdit){
+    $("#trxJudul").textContent="Transaksi "+tglID(trxEdit.tgl);
+    $("#tTgl").value=trxEdit.tgl;$("#tBel").innerHTML='<option value="'+esc(trxEdit.key)+'">'+esc(trxEdit.bel)+'</option>';$("#tBel").disabled=true;
+    $("#tPv").value=trxEdit.pv;$("#tPptk").value=trxEdit.pptk||"";$("#tBend").value=trxEdit.bend||"";$("#tStatus").value=trxEdit.status;$("#tUraian").value=trxEdit.uraian||"";
+    rowsTmp=trxEdit.rows.map(r=>Object.assign({},r));
+  }else{
+    $("#trxJudul").textContent="Transaksi baru";$("#tTgl").value=kunciTanggal(new Date());$("#tBel").disabled=false;
+    $("#tPptk").value=pilih("PPTK");$("#tBend").value=pilih("Bendahara Pengeluaran");$("#tStatus").value="draft";$("#tUraian").value="";
+    rowsTmp=rowsDariBelanja($("#tBel").value);
+  }
+  gambarTrxRows();bootstrap.Modal.getOrCreateInstance($("#modalTrx")).show();
+}
+function kumpulTrx(){
+  const rows=rowsTmp.filter(r=>r.q>0&&r.p>0);
+  if(!$("#tTgl").value){alert("Isi tanggal transaksi.");return null}
+  if(!rows.length){alert("Isi jumlah dan harga minimal satu barang.");return null}
+  const key=trxEdit?trxEdit.key:$("#tBel").value,b=kasKeys().find(x=>x.k===key),g=b&&groups.find(x=>x.id===b.g);
+  return {id:trxEdit?trxEdit.id:uid("t"),tgl:$("#tTgl").value,key:key,bel:trxEdit?trxEdit.bel:(b?b.u:""),keg:trxEdit?trxEdit.keg:(g?g.n:""),pv:$("#tPv").value,pptk:$("#tPptk").value,bend:$("#tBend").value,status:$("#tStatus").value,uraian:val("#tUraian"),rows:rows};
+}
+function simpanTrx(){
+  const d=kumpulTrx();if(!d)return null;
+  const i=trx.findIndex(t=>t.id===d.id);if(i>=0)trx[i]=d;else trx.push(d);
+  trxEdit=d;rowsTmp=d.rows.map(r=>Object.assign({},r));$("#tBel").disabled=true;gambarTrxRows();renderTrx();save();return d;
+}
+$("#trxSimpan").addEventListener("click",()=>{if(simpanTrx())msg("Transaksi tersimpan.")});
+$("#trxCetak").addEventListener("click",()=>{const d=simpanTrx();if(d)cetakKwitansi(d)});
+function cetakKwitansi(t){
+  const g=id=>pj.pejabat.find(x=>x.id===id)||{},sv=pj.penyedia.find(x=>x.id===t.pv)||{},pt=g(t.pptk),bd=g(t.bend),tot=totT(t),tb=terbilang(tot),TB=tb.charAt(0).toUpperCase()+tb.slice(1)+" rupiah";
+  const h='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Kwitansi</title><style>@page{size:212mm 165mm;margin:0}body{margin:0;font:12pt "Times New Roman",serif;color:#000}.k{padding:12mm 15mm;height:165mm;box-sizing:border-box}h1{text-align:center;font-size:18pt;letter-spacing:4px;text-decoration:underline;margin:0 0 8mm}table.i{width:100%;border-collapse:collapse}table.i td{padding:2.2mm 0;vertical-align:top}.tb{font-style:italic;border:1px solid #000;padding:2mm 3mm;display:inline-block}.ttd{width:100%;margin-top:6mm;text-align:center;font-size:11pt;border-collapse:collapse}.ttd td{width:33%;vertical-align:top}.nm{margin-top:17mm;font-weight:bold;text-decoration:underline}</style></head><body><div class="k"><h1>KWITANSI</h1><table class="i"><tr><td style="width:32mm">Terima dari</td><td style="width:4mm">:</td><td>Bendahara Pengeluaran '+esc(meta.inst||"")+'</td></tr><tr><td>Uang sebanyak</td><td>:</td><td><span class="tb">'+esc(TB)+'</span></td></tr><tr><td>Yakni</td><td>:</td><td>'+esc(t.uraian||("Pembayaran belanja "+t.bel))+' sesuai nota terlampir.</td></tr><tr><td>Jumlah</td><td>:</td><td><b>'+rp(tot)+'</b></td></tr></table><table class="ttd"><tr><td></td><td></td><td>'+esc(pj.kota||"")+', '+tglID(t.tgl)+'</td></tr><tr><td>Penerima,<br>'+esc(sv.nama||"")+'</td><td>PPTK,</td><td>Bendahara Pengeluaran,</td></tr><tr><td><div class="nm">&nbsp;</div></td><td><div class="nm">'+esc(pt.nama||"")+'</div>NIP. '+esc(pt.nip||"-")+'</td><td><div class="nm">'+esc(bd.nama||"")+'</div>NIP. '+esc(bd.nip||"-")+'</td></tr></table></div></body></html>';
+  const w=window.open("","_blank");if(!w){alert("Jendela cetak diblokir browser. Izinkan pop-up lalu coba lagi.");return}
+  w.document.write(h);w.document.close();w.onload=()=>w.print();
 }
 fillMeta();$("#target").value=target?n(target):"";draw();boot();bootUI();
 </script>
