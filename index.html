@@ -81,7 +81,7 @@ td{padding:.5rem;border-bottom:1px solid var(--vc-border);vertical-align:middle;
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('tampilanSpj')||'{}');if(s.dark)document.body.classList.add('dark-mode');if(s.zoom)document.body.style.zoom=s.zoom}catch(e){}})();</script>
 <div id="login" class="ov"><div class="card lg border-0 shadow-lg p-4 text-center">
 <div class="logo mx-auto mb-3" style="width:64px;height:64px;font-size:1.9rem;margin-right:auto"><i class="bi bi-receipt-cutoff"></i></div>
-<div style="font-weight:700;font-size:2.1rem;letter-spacing:.08em;line-height:1.1"><span style="color:var(--svt-serenity)">SP</span><span style="color:var(--svt-rose)">J</span></div>
+<div style="font-weight:700;font-size:2.1rem;letter-spacing:.08em;line-height:1.1"><span style="color:var(--svt-serenity)">SPJ</span></div>
 <div class="small muted mb-3">Penganggaran dan Pertanggungjawaban Belanja</div>
 <h4 class="fw-bold mb-1">Login</h4><p class="small muted">Masuk dengan akun yang dibuat di Supabase Auth.</p>
 <input type="text" id="lEmail" placeholder="Email" autocomplete="username" aria-label="Email"><input type="password" id="lPass" placeholder="Kata sandi" autocomplete="current-password" aria-label="Kata sandi">
@@ -91,7 +91,7 @@ td{padding:.5rem;border-bottom:1px solid var(--vc-border);vertical-align:middle;
 <div class="d-flex align-items-center">
 <button class="btn btn-sm btn-light me-3 shadow-sm border" onclick="toggleSidebar()" title="Menu"><i class="bi bi-layout-sidebar text-secondary"></i></button>
 <a class="navbar-brand fw-bold lh-1 mb-0 d-flex align-items-center" href="#" onclick="keDashboard(event)"><span class="logo"><i class="bi bi-receipt-cutoff"></i></span>
-<div><span style="color:var(--svt-serenity)">SP</span><span style="color:var(--svt-rose)">J</span><br><span style="font-size:.55em;font-weight:500;color:#8E8E93">Subbag Kepegawaian</span></div></a></div>
+<div><span style="color:var(--svt-serenity)">SPJ</span><br><span id="hdrUnit" style="font-size:.55em;font-weight:500;color:#8E8E93">Unit Kerja</span></div></a></div>
 <div class="d-flex align-items-center ms-auto p-2 rounded" style="cursor:pointer" data-bs-toggle="offcanvas" data-bs-target="#sidebarProfil" title="Profil dan pengaturan"><i class="bi bi-person-circle fs-4 d-md-none opacity-75"></i><span id="namaUser" class="fw-bold d-none d-md-inline" style="font-size:.95em">Pengguna</span></div>
 </div></nav>
 
@@ -110,8 +110,9 @@ td{padding:.5rem;border-bottom:1px solid var(--vc-border);vertical-align:middle;
 <div class="offcanvas-body pt-0 px-4"><div class="text-center mb-4"><i class="bi bi-person-circle" style="font-size:5.5rem;color:var(--svt-serenity-dark)"></i>
 <div class="fw-bold mt-1" id="profEmail">Mode lokal</div><div class="small muted mt-1" id="sync"></div></div>
 <h6 class="fw-bold mb-2">Pengaturan</h6><div class="card"><div class="card-body p-2"><ul class="nav flex-column">
+<li><a class="nav-link item-pengaturan" data-bs-toggle="modal" data-bs-target="#modalProfil" data-bs-dismiss="offcanvas"><i class="bi bi-person-gear"></i> Ubah Profil</a></li>
 <li><a class="nav-link item-pengaturan" data-bs-toggle="modal" data-bs-target="#modalTampilan" data-bs-dismiss="offcanvas"><i class="bi bi-display"></i> Pengaturan Tampilan</a></li>
-<li><a class="nav-link item-pengaturan" id="linkKep" href="#"><i class="bi bi-box-arrow-up-right"></i> Kembali ke web Kepegawaian</a></li>
+<li><a class="nav-link item-pengaturan" id="linkKep" href="#" onclick="bukaKep(event)"><i class="bi bi-box-arrow-up-right"></i> Kembali ke web Kepegawaian</a></li>
 <li><a class="nav-link item-pengaturan text-danger" id="logout" hidden><i class="bi bi-box-arrow-right"></i> Keluar</a></li></ul></div></div></div></div>
 
 <main class="container-fluid px-3 px-md-4 py-3" style="max-width:1100px">
@@ -176,7 +177,7 @@ td{padding:.5rem;border-bottom:1px solid var(--vc-border);vertical-align:middle;
 <div id="sec-setting" class="sec d-none"><h3 class="fw-bold mb-3" style="color:var(--blue-900)">Pengaturan Dokumen</h3><div class="card"><div class="card-body"><h2>Kop dokumen</h2><div class="mi"><input type="text" id="mInst" placeholder="Nama instansi" aria-label="Nama instansi"><input type="text" id="mSub" placeholder="Nama Subbag/Subbid/Bidang" aria-label="Nama subbag"><input type="text" id="mTahun" placeholder="Tahun anggaran" aria-label="Tahun anggaran"><input type="text" id="mProg" placeholder="Nama program" aria-label="Nama program"><input type="text" id="mKeg" placeholder="Nama kegiatan" aria-label="Nama kegiatan"></div><label class="sm"><input type="checkbox" id="mPer"> Anggaran Perubahan</label></div></div><div class="card mb-3"><div class="card-body"><h2>Pejabat</h2><div class="mi"><select id="pjPeran" aria-label="Peran"><option>PPTK</option><option>Bendahara Pengeluaran</option><option>PPKom</option><option>Kepala SKPD</option><option>Pengurus Barang</option><option>Petugas Pengadaan</option><option>Kepala Subbag</option></select><input type="text" id="pjNama" placeholder="Nama lengkap dan gelar"><input type="text" id="pjNip" placeholder="NIP"><input type="text" id="pjJab" placeholder="Jabatan"><input type="text" id="pjPang" placeholder="Pangkat, golongan"></div><button class="btn btn-primary mb-3" id="pjTambah"><i class="bi bi-plus-lg me-1"></i>Tambah pejabat</button><div class="scroll"><table><thead><tr><th>Peran</th><th>Nama</th><th>Jabatan</th><th>Pangkat</th><th></th></tr></thead><tbody id="pjList"></tbody></table></div></div></div><div class="card mb-3"><div class="card-body"><h2>Penyedia</h2><div class="mi"><input type="text" id="pvNama" placeholder="Nama penyedia"><input type="text" id="pvAlamat" placeholder="Alamat"><input type="text" id="pvNpwp" placeholder="NPWP"><input type="text" id="pvBank" placeholder="Bank"><input type="text" id="pvRek" placeholder="Nomor rekening"></div><button class="btn btn-primary mb-3" id="pvTambah"><i class="bi bi-plus-lg me-1"></i>Tambah penyedia</button><div class="scroll"><table><thead><tr><th>Nama</th><th>Alamat</th><th>NPWP</th><th>Bank dan rekening</th><th></th></tr></thead><tbody id="pvList"></tbody></table></div></div></div><div class="card mb-3"><div class="card-body"><h2>Pajak dan kota</h2><div class="mi"><div><label class="sm">Tarif PPN (%)</label><input type="text" id="pjPpn" inputmode="decimal"></div><div><label class="sm">Kota (untuk tanggal dokumen)</label><input type="text" id="pjKota" placeholder="Manado"></div></div><div class="sm muted">PPN dihitung per satuan lalu dibulatkan ke rupiah, sehingga semua angka dokumen bulat.</div></div></div></div>
 </main>
 
-<a class="link-kep" id="linkKep2" href="#" onclick="document.getElementById('linkKep').click();return false"><i class="bi bi-arrow-left-circle me-1"></i>Web Kepegawaian</a>
+<a class="link-kep" id="linkKep2" href="#" onclick="bukaKep(event)"><i class="bi bi-arrow-left-circle me-1"></i>Web Kepegawaian</a>
 <div id="fabWadah"><div id="fabMenu"></div><button type="button" id="fabUtama" title="Menu aksi"><i class="bi bi-plus-lg"></i></button></div>
 
 <div class="modal fade" id="modalTampilan" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 shadow-lg">
@@ -190,6 +191,13 @@ td{padding:.5rem;border-bottom:1px solid var(--vc-border);vertical-align:middle;
 <label class="sm">Uraian pembayaran (kosong = otomatis)</label><input type="text" id="tUraian" class="mb-3">
 <div class="scroll"><table><thead><tr><th>Barang</th><th>Jumlah</th><th>Harga produk</th><th>PPN/satuan</th><th>Harga satuan</th><th>Jumlah (Rp)</th><th></th></tr></thead><tbody id="trxRows"></tbody><tfoot><tr><td colspan="5" class="text-end fw-bold">Total</td><td class="fw-bold" id="trxTot">0</td><td></td></tr></tfoot></table></div></div>
 <div class="modal-footer"><button type="button" class="btn btn-outline-secondary me-auto" id="trxCetak"><i class="bi bi-printer me-1"></i>Simpan dan cetak kwitansi</button><button type="button" class="btn btn-primary" id="trxSimpan"><i class="bi bi-save me-1"></i>Simpan</button></div></div></div></div>
+<div class="modal fade" id="modalProfil" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 shadow-lg">
+<div class="modal-header border-bottom-0 pb-2"><h5 class="modal-title fw-bold"><i class="bi bi-person-gear me-2"></i>Ubah Profil</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body px-4 py-3"><p class="muted small">Pengaturan ini tersimpan per akun, jadi setiap pengguna punya tampilannya sendiri.</p>
+<label class="form-label small fw-bold">Nama unit kerja (tampil di header dan kop dokumen)</label><input type="text" class="form-control mb-3" id="pUnit" placeholder="Contoh: Subbag Kepegawaian">
+<label class="form-label small fw-bold">Alamat web Kepegawaian</label><input type="text" class="form-control" id="pKep" placeholder="Contoh: https://nama-web-kepegawaian.vercel.app"></div>
+<div class="modal-footer border-top-0 pt-0"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-primary px-4" onclick="simpanProfil()"><i class="bi bi-save me-1"></i>Simpan</button></div></div></div></div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -424,8 +432,8 @@ const MI={mInst:"inst",mSub:"sub",mTahun:"tahun",mProg:"prog",mKeg:"keg"};
 const BULAN=["JANUARI","FEBRUARI","MARET","APRIL","MEI","JUNI","JULI","AGUSTUS","SEPTEMBER","OKTOBER","NOVEMBER","DESEMBER"];
 const ACC='_(* #,##0_);_(* \\(#,##0\\);_(* "-"??_);_(@_)';
 const BD={top:{style:"thin"},left:{style:"thin"},bottom:{style:"thin"},right:{style:"thin"}};
-function fillMeta(){for(const id in MI)$("#"+id).value=meta[MI[id]]||"";$("#mPer").checked=!!meta.per}
-Object.keys(MI).forEach(id=>$("#"+id).addEventListener("input",e=>{meta[MI[id]]=e.target.value;save()}));
+function fillMeta(){for(const id in MI)$("#"+id).value=meta[MI[id]]||"";$("#mPer").checked=!!meta.per;updHeader()}
+Object.keys(MI).forEach(id=>$("#"+id).addEventListener("input",e=>{meta[MI[id]]=e.target.value;save();updHeader()}));
 $("#mPer").addEventListener("change",e=>{meta.per=e.target.checked;save()});
 function setSync(t,w){const e=$("#sync");e.textContent=t;e.className=w?"warn":""}
 async function pushRemote(){
@@ -445,7 +453,7 @@ async function enter(u){
   if(data&&data.data){applyState(data.data);setSync("Tersimpan di server")}else pushRemote();
 }
 async function boot(){
-  const f=$("#linkKep");const f2=$("#linkKep2");if(KEP_URL.startsWith("ISI")){f.hidden=true;f2.hidden=true}else{f.href=KEP_URL;f2.href=KEP_URL;f2.onclick=null}
+  
   if(!window.supabase||SB_URL.startsWith("ISI")){$("#login").hidden=true;setSync("Mode lokal: data hanya tersimpan di browser ini");return}
   sb=window.supabase.createClient(SB_URL,SB_KEY);
   const {data}=await sb.auth.getSession();
@@ -680,6 +688,12 @@ function cetakKwitansi(t){
   const w=window.open("","_blank");if(!w){alert("Jendela cetak diblokir browser. Izinkan pop-up lalu coba lagi.");return}
   w.document.write(h);w.document.close();w.onload=()=>w.print();
 }
+/* ===== Profil per akun ===== */
+function kepUrl(){let u=String(meta.kep||"").trim()||(KEP_URL.startsWith("ISI")?"":KEP_URL);if(u&&!/^https?:\/\//i.test(u))u="https://"+u;return u}
+function bukaKep(e){if(e)e.preventDefault();const u=kepUrl();if(!u){alert("Alamat web Kepegawaian belum diisi. Isi di menu Ubah Profil.");return}location.href=u}
+function updHeader(){const e=$("#hdrUnit");if(e)e.textContent=String(meta.sub||"").trim()||"Unit Kerja"}
+document.addEventListener("show.bs.modal",e=>{if(e.target.id==="modalProfil"){$("#pUnit").value=meta.sub||"";$("#pKep").value=meta.kep||""}});
+function simpanProfil(){meta.sub=$("#pUnit").value.trim();meta.kep=$("#pKep").value.trim();save();fillMeta();bootstrap.Modal.getInstance($("#modalProfil")).hide();alert("Profil tersimpan.")}
 fillMeta();$("#target").value=target?n(target):"";draw();boot();bootUI();
 </script>
 </body>
